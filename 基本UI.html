@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孤島謀生殺 UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+  <div class="flex flex-col h-screen p-4">
+    <!-- 上方資訊列 -->
+    <div class="flex justify-between items-center mb-4">
+      <div class="text-xl font-bold">☀️ 天數：<span id="day-count">第 1 天</span></div>
+      <div class="flex space-x-4">
+        <div>🍖 食物：<span id="food-count">3</span></div>
+        <div>💧 水分：<span id="water-count">3</span></div>
+        <div>🪵 木頭：<span id="wood-count">0</span></div>
+        <div>🧵 藤條：<span id="vine-count">0</span></div>
+        <div>🏕 帆布：<span id="cloth-count">0</span></div>
+      </div>
+    </div>
+
+    <!-- 地圖格子區塊（簡化版） -->
+    <div class="grid grid-cols-3 gap-4 flex-grow overflow-y-auto">
+      <div class="bg-green-200 p-4 rounded shadow flex flex-col items-center">
+        🍓 野生莓果<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('food', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('food', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+
+      <div class="bg-yellow-200 p-4 rounded shadow flex flex-col items-center">
+        🪵 漂流木<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('wood', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('wood', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+
+      <div class="bg-yellow-300 p-4 rounded shadow flex flex-col items-center">
+        🌲 紅樹林木<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('wood', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('wood', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+
+      <div class="bg-blue-200 p-4 rounded shadow flex flex-col items-center">
+        💧 溪水<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('water', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('water', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+
+      <div class="bg-green-300 p-4 rounded shadow flex flex-col items-center">
+        🧵 藤條<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('vine', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('vine', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+
+      <div class="bg-gray-300 p-4 rounded shadow flex flex-col items-center">
+        🏕 帆布<br>
+        <div class="mt-2 space-x-2">
+          <button onclick="addResource('cloth', 1)" class="bg-green-500 text-white px-2 rounded">+</button>
+          <button onclick="addResource('cloth', -1)" class="bg-red-500 text-white px-2 rounded">-</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下方擲骰按鈕 -->
+    <div class="mt-4 flex justify-center">
+      <button class="bg-red-500 text-white px-6 py-3 rounded-full text-xl shadow-lg hover:bg-red-600" onclick="rollDice()">
+        🎲 擲骰！
+      </button>
+    </div>
+
+    <!-- 擲骰結果顯示 -->
+    <div class="mt-2 text-center text-lg font-semibold">
+      擲出點數：<span id="dice-result">-</span>
+    </div>
+  </div>
+
+  <script>
+    function rollDice() {
+      const num = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('dice-result').textContent = num;
+    }
+
+    function addResource(type, amount) {
+      const countSpan = document.getElementById(`${type}-count`);
+      let current = parseInt(countSpan.textContent);
+      current += amount;
+      if (current < 0) current = 0;
+      countSpan.textContent = current;
+    }
+  </script>
+</body>
+</html>
